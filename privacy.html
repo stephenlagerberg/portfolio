@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Mental Altitude Consulting LLC</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --primary: #0b1f3f;
+            --secondary: #1a5f7a;
+            --accent: #2779a7;
+            --silver: #b0b8c4;
+            --light-bg: #f8fbfd;
+            --dark-text: #222222;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+        nav {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+        .nav-brand img { height: 42px; width: auto; }
+        .back-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.1);
+        }
+        .back-link:hover { background: rgba(255,255,255,0.2); }
+        main {
+            max-width: 860px;
+            margin: 48px auto;
+            background: #fff;
+            padding: 48px 42px;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(11, 31, 63, 0.08);
+            border-top: 5px solid var(--secondary);
+        }
+        h1 { color: var(--primary); font-size: 2rem; margin-bottom: 8px; }
+        .updated { color: #64748b; font-size: 0.9rem; margin-bottom: 28px; }
+        h2 { color: var(--primary); font-size: 1.25rem; margin-top: 28px; margin-bottom: 10px; }
+        p, li { color: #334155; font-size: 0.98rem; margin-bottom: 12px; }
+        ul { margin-left: 22px; margin-bottom: 14px; }
+        a { color: var(--secondary); }
+        footer {
+            background: #061020;
+            color: #6a7b92;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+        footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: #fff; }
+        @media (max-width: 640px) {
+            main { margin: 20px 14px; padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">
+            <img src="logo.png" alt="Mental Altitude Consulting Logo">
+            <span>Mental Altitude Consulting LLC</span>
+        </a>
+        <a href="index.html" class="back-link">&larr; Back to Site</a>
+    </nav>
+
+    <main>
+        <h1>Privacy Policy</h1>
+        <p class="updated">Effective Date: November 27, 2026 &bull; Mental Altitude Consulting LLC</p>
+
+        <p>Mental Altitude Consulting LLC ("we," "us," or "our") respects your privacy and minimizes data collection across <a href="https://mentalaltitudeconsulting.com/">mentalaltitudeconsulting.com</a> and the Mental Altitude Suite.</p>
+
+        <h2>1. Workspace Data Stays in Your Browser</h2>
+        <p>All inputs you enter into the Mental Altitude Suite applications (Decision Altitude criteria/options, Cognitive Radar ratings, Workday schedules, Shift &amp; Rest inputs, and Operational Tempo parameters) are calculated locally in your browser and saved only in your browser's <code>localStorage</code>. We do not transmit or store your operational decision models on our servers.</p>
+
+        <h2>2. Information We Collect for Paid Services</h2>
+        <ul>
+            <li><strong>Payments &amp; Subscriptions (Stripe):</strong> When you subscribe to Altitude Pro or Command Center or book a 60-minute consultation, Stripe securely processes your payment method, billing address (for sales tax compliance), name, and email address. We never receive or store your credit card number.</li>
+            <li><strong>License Key Records (Cloudflare Workers KV):</strong> To verify active subscriptions and prevent unauthorized access, our licensing service stores your issued license key, subscription tier, Stripe customer/subscription ID, active status, and billing email.</li>
+            <li><strong>Scheduling (Google Calendar):</strong> When you book a paid consultation slot, Google Calendar collects your name, email, and chosen appointment time so we can send your meeting invite.</li>
+            <li><strong>Anonymous Page Visits:</strong> Our site uses a lightweight anonymous visit counter hosted on Cloudflare Workers that increments an aggregate visit count without advertising trackers or third-party cookies.</li>
+        </ul>
+
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+            <li>To deliver and validate your Mental Altitude Suite license key and deliver transactional license or receipt emails.</li>
+            <li>To manage subscription renewals, upgrades, cancellations, and tax compliance via Stripe.</li>
+            <li>To conduct scheduled consultations and respond to support or enterprise inquiries.</li>
+        </ul>
+        <p><strong>We never sell, rent, or trade your personal information to third parties.</strong></p>
+
+        <h2>4. Data Retention &amp; Deletion Requests</h2>
+        <p>You can clear local application data at any time by clearing your browser storage. Subscription and billing records are retained as required for accounting and tax compliance. To request access to, correction of, or deletion of your license or contact records, email <a href="mailto:drlagerberg@mentalaltitudeconsulting.com">drlagerberg@mentalaltitudeconsulting.com</a>.</p>
+
+        <h2>5. Contact Us</h2>
+        <p>If you have questions about this Privacy Policy, contact Mental Altitude Consulting LLC at <a href="mailto:drlagerberg@mentalaltitudeconsulting.com">drlagerberg@mentalaltitudeconsulting.com</a>.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mental Altitude Consulting LLC | Stephen E. Lagerberg, Ph.D.</p>
+        <p style="margin-top: 8px;">
+            <a href="index.html">Home</a> &bull;
+            <a href="terms.html">Terms of Service</a> &bull;
+            <a href="privacy.html">Privacy Policy</a>
+        </p>
+    </footer>
+</body>
+</html>

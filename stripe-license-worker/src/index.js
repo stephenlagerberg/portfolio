@@ -1,7 +1,7 @@
 /**
  * Mental Altitude Suite — Stripe License Key Worker
  * Endpoints:
- *   GET  /claim?session_id=cs_...  -> Verify paid Checkout Session & issue/return license key
+ *   GET  /claim?session_id=cs_...  -> Verify paid Checkout Session, issue license key & email buyer
  *   POST /validate { key }         -> Verify active license key from KV
  *   POST /webhook                  -> Handle Stripe checkout & subscription lifecycle events
  */
@@ -20,6 +20,9 @@ const PRICE_TO_TIER = {
   price_1UgVSpRsuS46H5rgqTXalrBb: 'command', // Command Center Monthly
   price_1UgVSvRsuS46H5rgRFotCJJG: 'command'  // Command Center Annual
 };
+
+const PORTAL_URL = 'https://billing.stripe.com/p/login/8x2eVfakdci6dvD4Qtc7u00';
+const SUPPORT_EMAIL = 'drlagerberg@mentalaltitudeconsulting.com';
 
 function corsHeaders(request) {
   const origin = request.headers.get('Origin') || '';
@@ -79,13 +82,86 @@ function resolveTierFromSession(session) {
   return 'pro';
 }
 
+async function sendLicenseEmailIfConfigured(record, env) {
+  if (!env.RESEND_API_KEY || !record.email || record.emailed) {
+    return false;
+  }
+  const tierName = record.tier === 'command' ? 'Command Center (All 5 Apps)' : 'Altitude Pro (4 Individual Apps)';
+  const fromAddress = env.LICENSE_FROM_EMAIL || `Mental Altitude Suite <${SUPPORT_EMAIL}>`;
+
+  const html = `
+    <div style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; background: #0B1120; color: #F1F5F9; padding: 32px; border-radius: 14px; border: 1px solid #1E293B;">
+      <p style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #38BDF8; font-weight: 700; margin: 0 0 8px;">Mental Altitude Consulting LLC</p>
+      <h1 style="font-size: 22px; color: #FFFFFF; margin: 0 0 14px;">Your Mental Altitude Suite License Key</h1>
+      <p style="font-size: 14px; color: #CBD5E1; line-height: 1.6; margin: 0 0 20px;">
+        Thank you for subscribing to <strong>${tierName}</strong>. Save this license key so you can activate your suite on any browser or device:
+      </p>
+      <div style="background: #111827; border: 1px solid #38BDF8; border-radius: 10px; padding: 18px; text-align: center; margin-bottom: 22px;">
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #94A3B8; margin-bottom: 6px;">Active License Key</div>
+        <div style="font-family: monospace; font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #2DD4BF;">${record.key}</div>
+      </div>
+      <p style="margin: 0 0 22px; text-align: center;">
+        <a href="https://mentalaltitudeconsulting.com/#workspace" style="display: inline-block; background: #38BDF8; color: #0B1120; font-weight: 700; font-size: 14px; text-decoration: none; padding: 12px 24px; border-radius: 8px;">Launch Mental Altitude Suite</a>
+      </p>
+      <p style="font-size: 12px; color: #94A3B8; line-height: 1.6; margin: 0 0 10px;">
+        To activate on a new device, click <strong>License Key / Tier</strong> in the workspace header and enter the key above.
+      </p>
+      <p style="font-size: 12px; color: #94A3B8; line-height: 1.6; margin: 0;">
+        Manage billing, invoices, or cancellation anytime via the <a href="${PORTAL_URL}" style="color: #38BDF8;">Stripe Customer Portal</a>. Questions? Reply to <a href="mailto:${SUPPORT_EMAIL}" style="color: #38BDF8;">${SUPPORT_EMAIL}</a>.
+      </p>
+    </div>
+  `;
+
+  const text = [
+    'Mental Altitude Consulting LLC — Your Mental Altitude Suite License Key',
+    '',
+    `Plan: ${tierName}`,
+    `License Key: ${record.key}`,
+    '',
+    'Launch Workspace: https://mentalaltitudeconsulting.com/#workspace',
+    'To activate on another device, click "License Key / Tier" and enter your key.',
+    '',
+    `Manage Billing / Invoices: ${PORTAL_URL}`,
+    `Support: ${SUPPORT_EMAIL}`
+  ].join('\n');
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from: fromAddress,
+        to: [record.email],
+        reply_to: SUPPORT_EMAIL,
+        subject: `Your Mental Altitude Suite License Key (${record.tier === 'command' ? 'Command Center' : 'Altitude Pro'})`,
+        html,
+        text
+      })
+    });
+    if (res.ok) {
+      record.emailed = true;
+      record.emailedAt = new Date().toISOString();
+      await env.LICENSES.put(`key:${record.key}`, JSON.stringify(record));
+      return true;
+    }
+  } catch (e) {
+    // Non-blocking: never prevent license provisioning if email provider fails
+  }
+  return false;
+}
+
 async function provisionLicenseForSession(session, env) {
   const sessionId = session.id;
   const existingKey = await env.LICENSES.get(`session:${sessionId}`);
   if (existingKey) {
     const recordRaw = await env.LICENSES.get(`key:${existingKey}`);
     if (recordRaw) {
-      return JSON.parse(recordRaw);
+      const existing = JSON.parse(recordRaw);
+      await sendLicenseEmailIfConfigured(existing, env);
+      return existing;
     }
   }
 
@@ -96,6 +172,7 @@ async function provisionLicenseForSession(session, env) {
     key: licenseKey,
     tier,
     active: true,
+    emailed: false,
     email: session.customer_details?.email || session.customer_email || null,
     customerId: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
     subscriptionId,
@@ -108,6 +185,7 @@ async function provisionLicenseForSession(session, env) {
   if (subscriptionId) {
     await env.LICENSES.put(`sub:${subscriptionId}`, licenseKey);
   }
+  await sendLicenseEmailIfConfigured(record, env);
   return record;
 }
 
@@ -123,7 +201,6 @@ async function verifyStripeSignature(payload, sigHeader, secret) {
   const signature = parts.v1;
   if (!timestamp || !signature) return false;
 
-  // Reject replay timestamps older than 5 minutes
   const age = Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp));
   if (!Number.isFinite(age) || age > 300) return false;
 
@@ -180,7 +257,8 @@ export default {
             valid: true,
             tier: record.tier,
             licenseKey: record.key,
-            email: record.email
+            email: record.email,
+            emailed: Boolean(record.emailed)
           },
           200,
           request
@@ -224,7 +302,7 @@ export default {
       const event = JSON.parse(payload);
       if (event.type === 'checkout.session.completed') {
         const sessionObj = event.data?.object;
-        if (sessionObj?.id) {
+        if (sessionObj?.id && env.STRIPE_SECRET_KEY) {
           const fullSession = await fetchStripe(
             `/v1/checkout/sessions/${encodeURIComponent(sessionObj.id)}?expand[]=line_items`,
             env.STRIPE_SECRET_KEY
@@ -256,6 +334,6 @@ export default {
       return new Response('ok', { status: 200 });
     }
 
-    return jsonResponse({ service: 'mental-altitude-licenses', status: 'ok' }, 200, request);
+    return jsonResponse({ service: 'mental-altitude-licenses', status: 'ok', emailEnabled: Boolean(env.RESEND_API_KEY) }, 200, request);
   }
 };
