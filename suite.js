@@ -4,6 +4,27 @@
   const STORAGE_KEY = 'ma_suite_state_v1';
   const CONSULT_BOOKING_URL = 'https://buy.stripe.com/cNi7sN2RLa9Y1MV1Ehc7u05';
   const LICENSE_API_URL = 'https://mental-altitude-licenses.stephenlagerberg.workers.dev';
+  // Replace with your live Stripe Publishable Key (pk_live_...) — see STRIPE_INTEGRATION_TODO.md
+  const STRIPE_PUBLISHABLE_KEY = 'pk_live_REPLACE_WITH_YOUR_PUBLISHABLE_KEY';
+
+  const STRIPE_EMBEDDED_APPEARANCE = {
+    theme: 'stripe',
+    labels: 'auto',
+    inputs: 'spaced',
+    variables: {
+      borderRadius: '4px',
+      colorBackground: '#ffffff',
+      colorDanger: '#df1b41',
+      colorPrimary: '#0570de',
+      colorSuccess: '#00c853',
+      colorText: '#30313d',
+      fontFamily: 'default',
+      fontSizeBase: '16px',
+      spacingUnit: '4px'
+    }
+  };
+
+  let activeEmbeddedForm = null;
 
   const STRIPE_PAYMENT_LINKS = {
     pro: {
@@ -189,6 +210,9 @@
   function closeModal(id) {
     const el = document.getElementById(id);
     if (!el) return;
+    if (id === 'modal-checkout') {
+      unmountEmbeddedCheckoutForm();
+    }
     el.classList.add('hidden');
     const anyOpen = document.querySelector('.ma-suite-modal:not(.hidden)');
     if (!anyOpen) document.body.style.overflow = '';
@@ -1354,7 +1378,95 @@
     ta.remove();
   }
 
-  // ---------------- Stripe Checkout & License Verification ----------------
+  // ---------------- Stripe Checkout (Embedded Form + Payment Link Fallback) ----------------
+  function unmountEmbeddedCheckoutForm() {
+    if (activeEmbeddedForm && typeof activeEmbeddedForm.unmount === 'function') {
+      try {
+        activeEmbeddedForm.unmount();
+      } catch (e) {
+        // Ignore unmount errors
+      }
+    }
+    activeEmbeddedForm = null;
+    const mountEl = document.getElementById('checkout-form');
+    if (mountEl) mountEl.innerHTML = '';
+  }
+
+  async function mountEmbeddedCheckoutForm(catalogKey) {
+    const wrapper = document.getElementById('checkout-form-wrapper');
+    const statusEl = document.getElementById('checkout-form-status');
+    const fallbackEl = document.getElementById('checkout-fallback-actions');
+
+    unmountEmbeddedCheckoutForm();
+
+    const hasPublishableKey =
+      typeof STRIPE_PUBLISHABLE_KEY === 'string' &&
+      STRIPE_PUBLISHABLE_KEY.startsWith('pk_') &&
+      !STRIPE_PUBLISHABLE_KEY.includes('REPLACE_WITH_YOUR_PUBLISHABLE_KEY');
+
+    if (!hasPublishableKey || typeof window.Stripe !== 'function') {
+      if (wrapper) wrapper.classList.add('hidden');
+      if (statusEl) statusEl.classList.add('hidden');
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+      return;
+    }
+
+    if (wrapper) wrapper.classList.remove('hidden');
+    if (statusEl) {
+      statusEl.textContent = 'Loading secure Stripe payment form...';
+      statusEl.classList.remove('hidden');
+    }
+    if (fallbackEl) fallbackEl.classList.add('hidden');
+
+    try {
+      const stripe = window.Stripe(STRIPE_PUBLISHABLE_KEY);
+      const clientSecretPromise = fetch(LICENSE_API_URL + '/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planKey: catalogKey })
+      })
+        .then((response) => response.json())
+        .then((json) => {
+          if (!json || !json.client_secret) {
+            throw new Error((json && json.error) || 'Missing client_secret from checkout endpoint.');
+          }
+          return json.client_secret;
+        });
+
+      const checkout = stripe.initCheckoutFormSdk({
+        clientSecret: clientSecretPromise,
+        appearance: STRIPE_EMBEDDED_APPEARANCE
+      });
+
+      const form = checkout.createForm({ layout: 'expanded' });
+      activeEmbeddedForm = form;
+      form.mount('#checkout-form');
+
+      const loadActionsResult = await checkout.loadActions();
+      if (statusEl) statusEl.classList.add('hidden');
+
+      if (loadActionsResult.type === 'success') {
+        form.on('confirm', async (event) => {
+          try {
+            await loadActionsResult.actions.confirm({ formConfirmEvent: event });
+          } catch (error) {
+            console.error('Payment confirmation error:', error);
+            showToast('Payment confirmation failed. Please check your details and try again.', 'error');
+          }
+        });
+      }
+    } catch (err) {
+      console.error('Embedded checkout initialization error:', err);
+      unmountEmbeddedCheckoutForm();
+      if (wrapper) wrapper.classList.add('hidden');
+      if (statusEl) {
+        statusEl.textContent = 'Embedded checkout unavailable — use the secure Stripe Checkout button below.';
+        statusEl.classList.remove('hidden');
+      }
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+    }
+  }
+
   function openCheckoutModal(planKey) {
     const isCmd = planKey === 'command';
     const titleEl = document.getElementById('checkout-plan-name');
@@ -1364,7 +1476,9 @@
 
     const cycle = state.billing === 'monthly' ? 'monthly' : 'annual';
     const annual = cycle === 'annual';
-    const checkoutUrl = STRIPE_PAYMENT_LINKS[isCmd ? 'command' : 'pro'][cycle];
+    const tierKey = isCmd ? 'command' : 'pro';
+    const checkoutUrl = STRIPE_PAYMENT_LINKS[tierKey][cycle];
+    const catalogKey = tierKey + '_' + cycle;
 
     if (titleEl) titleEl.textContent = isCmd ? 'Command Center' : 'Altitude Pro';
     if (priceEl) {
@@ -1373,15 +1487,16 @@
     if (noteEl) {
       noteEl.textContent = isCmd
         ? annual
-          ? 'Annual billing ($1,908/yr + applicable tax) — All 5 apps + up to 15 team seats.'
-          : 'Monthly billing ($199/mo + applicable tax) — All 5 apps + up to 15 team seats.'
+          ? 'Annual billing ($1,908/yr) — All 5 apps + up to 15 team seats.'
+          : 'Monthly billing ($199/mo) — All 5 apps + up to 15 team seats.'
         : annual
-        ? 'Annual billing ($276/yr + applicable tax) — All 4 individual applications.'
-        : 'Monthly billing ($29/mo + applicable tax) — All 4 individual applications.';
+        ? 'Annual billing ($276/yr) — All 4 individual applications.'
+        : 'Monthly billing ($29/mo) — All 4 individual applications.';
     }
     if (stripeLinkBtn) stripeLinkBtn.href = checkoutUrl;
     closeModal('modal-license');
     openModal('modal-checkout');
+    mountEmbeddedCheckoutForm(catalogKey);
   }
 
   async function validateLicenseKeyRemote(key, silent) {

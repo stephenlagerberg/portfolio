@@ -1,9 +1,10 @@
 /**
- * Mental Altitude Suite — Stripe License Key Worker
+ * Mental Altitude Suite — Stripe Checkout & License Key Worker
  * Endpoints:
- *   GET  /claim?session_id=cs_...  -> Verify paid Checkout Session, issue license key & email buyer
- *   POST /validate { key }         -> Verify active license key from KV
- *   POST /webhook                  -> Handle Stripe checkout & subscription lifecycle events
+ *   POST /api/create-checkout-session  -> Create Embedded Form Checkout Session (ui_mode: "form")
+ *   GET  /claim?session_id=cs_...      -> Verify paid Checkout Session, issue license key & email buyer
+ *   POST /validate { key }             -> Verify active license key from KV
+ *   POST /webhook                      -> Handle Stripe checkout & subscription lifecycle events
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -13,6 +14,41 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:8765',
   'http://localhost:8765'
 ]);
+
+const STRIPE_API_VERSION = '2026-03-25.dahlia';
+
+const PLAN_CATALOG = {
+  pro_monthly: {
+    price: 'price_1UgVScRsuS46H5rgf9ec5G9K',
+    mode: 'subscription',
+    tier: 'pro',
+    returnUrl: 'https://mentalaltitudeconsulting.com/?checkout_session_id={CHECKOUT_SESSION_ID}#workspace'
+  },
+  pro_annual: {
+    price: 'price_1UgVSiRsuS46H5rg5AsZwkJu',
+    mode: 'subscription',
+    tier: 'pro',
+    returnUrl: 'https://mentalaltitudeconsulting.com/?checkout_session_id={CHECKOUT_SESSION_ID}#workspace'
+  },
+  command_monthly: {
+    price: 'price_1UgVSpRsuS46H5rgqTXalrBb',
+    mode: 'subscription',
+    tier: 'command',
+    returnUrl: 'https://mentalaltitudeconsulting.com/?checkout_session_id={CHECKOUT_SESSION_ID}#workspace'
+  },
+  command_annual: {
+    price: 'price_1UgVSvRsuS46H5rgRFotCJJG',
+    mode: 'subscription',
+    tier: 'command',
+    returnUrl: 'https://mentalaltitudeconsulting.com/?checkout_session_id={CHECKOUT_SESSION_ID}#workspace'
+  },
+  consult_60min: {
+    price: 'price_1UgWc6RsuS46H5rgxzD4e39e',
+    mode: 'payment',
+    tier: null,
+    returnUrl: 'https://calendar.app.google/m8UoEP9JR7JeKnYy7'
+  }
+};
 
 const PRICE_TO_TIER = {
   price_1UgVScRsuS46H5rgf9ec5G9K: 'pro',     // Altitude Pro Monthly
@@ -57,9 +93,19 @@ function generateLicenseKey(tier) {
   return `${prefix}-${raw.slice(0, 4)}-${raw.slice(4, 8)}`;
 }
 
-async function fetchStripe(path, secretKey) {
+async function fetchStripe(path, secretKey, options) {
+  const init = options || {};
+  const headers = Object.assign(
+    {
+      Authorization: `Bearer ${secretKey}`,
+      'Stripe-Version': STRIPE_API_VERSION
+    },
+    init.headers || {}
+  );
   const res = await fetch(`https://api.stripe.com${path}`, {
-    headers: { Authorization: `Bearer ${secretKey}` }
+    method: init.method || 'GET',
+    headers,
+    body: init.body
   });
   const body = await res.json();
   if (!res.ok) {
@@ -234,6 +280,69 @@ export default {
 
     const url = new URL(request.url);
 
+    // 0) POST /api/create-checkout-session (Stripe Embedded Form — ui_mode: "form")
+    if (request.method === 'POST' && url.pathname === '/api/create-checkout-session') {
+      if (!env.STRIPE_SECRET_KEY) {
+        return jsonResponse({ error: 'Server Stripe key is not configured.' }, 503, request);
+      }
+      try {
+        let body = {};
+        try {
+          body = await request.json();
+        } catch (e) {
+          body = {};
+        }
+
+        const planKey = String(body.planKey || 'pro_annual');
+        const plan = PLAN_CATALOG[planKey] || PLAN_CATALOG.pro_annual;
+
+        const formParams = new URLSearchParams();
+        // fixed_by_ui parameters from Stripe Checkout Studio
+        formParams.set('ui_mode', 'form');
+        formParams.set('billing_address_collection', 'auto');
+        formParams.set('phone_number_collection[enabled]', 'false');
+        formParams.set('automatic_tax[enabled]', 'false');
+        formParams.set('submit_type', 'auto');
+        formParams.set('integration_identifier', 'custom_embedded_web_0001');
+
+        // Product mode & line_items
+        formParams.set('mode', plan.mode);
+        formParams.set('line_items[0][price]', plan.price);
+        formParams.set('line_items[0][quantity]', '1');
+        formParams.set('return_url', plan.returnUrl);
+
+        // Rule 8: Only include payment_method_collection when mode is "subscription"
+        if (plan.mode === 'subscription') {
+          formParams.set('payment_method_collection', 'always');
+          if (plan.tier) {
+            formParams.set('metadata[suite_tier]', plan.tier);
+            formParams.set('subscription_data[metadata][suite_tier]', plan.tier);
+          }
+        }
+
+        const session = await fetchStripe('/v1/checkout/sessions', env.STRIPE_SECRET_KEY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formParams.toString()
+        });
+
+        return jsonResponse(
+          {
+            client_secret: session.client_secret,
+            session_id: session.id
+          },
+          200,
+          request
+        );
+      } catch (err) {
+        return jsonResponse(
+          { error: err.message || 'Unable to create Checkout Session.' },
+          500,
+          request
+        );
+      }
+    }
+
     // 1) GET /claim?session_id=cs_...
     if (request.method === 'GET' && url.pathname === '/claim') {
       const sessionId = (url.searchParams.get('session_id') || '').trim();
@@ -308,7 +417,9 @@ export default {
             `/v1/checkout/sessions/${encodeURIComponent(sessionObj.id)}?expand[]=line_items`,
             env.STRIPE_SECRET_KEY
           );
-          await provisionLicenseForSession(fullSession, env);
+          if (fullSession.mode === 'subscription') {
+            await provisionLicenseForSession(fullSession, env);
+          }
         }
       } else if (
         event.type === 'customer.subscription.deleted' ||
@@ -335,6 +446,15 @@ export default {
       return new Response('ok', { status: 200 });
     }
 
-    return jsonResponse({ service: 'mental-altitude-licenses', status: 'ok', emailEnabled: Boolean(env.RESEND_API_KEY) }, 200, request);
+    return jsonResponse(
+      {
+        service: 'mental-altitude-licenses',
+        status: 'ok',
+        embeddedCheckout: true,
+        emailEnabled: Boolean(env.RESEND_API_KEY)
+      },
+      200,
+      request
+    );
   }
 };

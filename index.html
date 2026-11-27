@@ -63,6 +63,9 @@
     }
     </script>
 
+    <!-- Stripe.js (Dahlia — loaded directly from Stripe CDN per PCI requirements) -->
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
+
     <!-- Fonts & Suite Styling -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1311,7 +1314,7 @@
     </div>
 
     <div id="modal-checkout" class="ma-suite-modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
-        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-sky-400/35 shadow-2xl space-y-5">
+        <div class="glass-card rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 border border-sky-400/35 shadow-2xl space-y-5">
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Secure Stripe Checkout</span>
@@ -1324,10 +1327,16 @@
 
             <div class="glass-subcard rounded-xl p-4 space-y-1">
                 <div class="text-2xl font-extrabold text-white" id="checkout-plan-price">$23/mo</div>
-                <p id="checkout-plan-note" class="text-xs text-slate-300">Annual billing ($276/yr + applicable tax) — All 4 individual applications.</p>
+                <p id="checkout-plan-note" class="text-xs text-slate-300">Annual billing ($276/yr) — All 4 individual applications.</p>
             </div>
 
-            <div class="space-y-2.5">
+            <!-- Stripe Embedded Checkout Form Mount Container -->
+            <div id="checkout-form-wrapper" class="hidden rounded-xl bg-white p-4">
+                <div id="checkout-form"></div>
+            </div>
+            <p id="checkout-form-status" class="hidden text-xs text-amber-300"></p>
+
+            <div id="checkout-fallback-actions" class="space-y-2.5">
                 <a id="btn-checkout-stripe" href="https://buy.stripe.com/3cI14pbohgym0IR96Jc7u02" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm text-center transition-all">
                     Continue to Stripe Checkout
                 </a>
