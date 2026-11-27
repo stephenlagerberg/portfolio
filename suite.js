@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ma_suite_state_v1';
-  const CONSULT_BOOKING_URL = 'https://calendar.app.google/tTDHYv5ehjpRn6K46';
+  const CONSULT_BOOKING_URL = 'https://calendar.app.google/m8UoEP9JR7JeKnYy7';
   const LICENSE_API_URL = 'https://mental-altitude-licenses.stephenlagerberg.workers.dev';
 
   const STRIPE_PAYMENT_LINKS = {
