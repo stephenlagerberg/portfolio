@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ma_suite_state_v1';
-  const CONSULT_BOOKING_URL = 'https://calendar.app.google/m8UoEP9JR7JeKnYy7';
+  const CONSULT_BOOKING_URL = 'https://buy.stripe.com/cNi7sN2RLa9Y1MV1Ehc7u05';
   const LICENSE_API_URL = 'https://mental-altitude-licenses.stephenlagerberg.workers.dev';
 
   const STRIPE_PAYMENT_LINKS = {
@@ -1736,7 +1736,7 @@
         closeModal('modal-consult');
         formConsult.reset();
         showToast(
-          'Request prepared for ' + (name.trim() || 'your team') + ' (' + (org.trim() || focus) + '). Opening scheduling calendar.',
+          'Opening secure Stripe checkout ($350) for ' + (name.trim() || 'your session') + ' — calendar opens immediately after payment.',
           'success'
         );
         window.open(CONSULT_BOOKING_URL, '_blank', 'noopener,noreferrer');
