@@ -135,6 +135,7 @@ async function sendLicenseEmailIfConfigured(record, env) {
       body: JSON.stringify({
         from: fromAddress,
         to: [record.email],
+        bcc: [SUPPORT_EMAIL],
         reply_to: SUPPORT_EMAIL,
         subject: `Your Mental Altitude Suite License Key (${record.tier === 'command' ? 'Command Center' : 'Altitude Pro'})`,
         html,
