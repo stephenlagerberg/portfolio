@@ -162,6 +162,9 @@ export default {
       if (!sessionId || !sessionId.startsWith('cs_')) {
         return jsonResponse({ valid: false, error: 'Missing or invalid session_id.' }, 400, request);
       }
+      if (!env.STRIPE_SECRET_KEY) {
+        return jsonResponse({ valid: false, error: 'Server Stripe key is not configured yet.' }, 503, request);
+      }
       try {
         const session = await fetchStripe(
           `/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=line_items`,
