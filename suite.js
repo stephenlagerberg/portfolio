@@ -3,6 +3,18 @@
 
   const STORAGE_KEY = 'ma_suite_state_v1';
   const CONSULT_BOOKING_URL = 'https://calendar.app.google/tTDHYv5ehjpRn6K46';
+  const LICENSE_API_URL = 'https://mental-altitude-licenses.stephenlagerberg.workers.dev';
+
+  const STRIPE_PAYMENT_LINKS = {
+    pro: {
+      monthly: 'https://buy.stripe.com/3cI5kFgIBci64Z7dmZc7u01',
+      annual: 'https://buy.stripe.com/3cI14pbohgym0IR96Jc7u02'
+    },
+    command: {
+      monthly: 'https://buy.stripe.com/aFacN74ZT3LAcrzer3c7u03',
+      annual: 'https://buy.stripe.com/14AfZj2RL95U4Z73Mpc7u04'
+    }
+  };
 
   const TIER_LEVEL = { free: 0, pro: 1, command: 2 };
 
@@ -16,6 +28,7 @@
 
   const DEFAULT_STATE = {
     tier: 'free',
+    licenseKey: '',
     billing: 'annual',
     activeApp: 'decision',
     decision: {
@@ -265,6 +278,18 @@
       }
     });
 
+    // Show active license key in modal if activated
+    const activeLicEl = document.getElementById('active-license-display');
+    if (activeLicEl) {
+      if (state.licenseKey && state.tier !== 'free') {
+        activeLicEl.textContent = 'Active License Key: ' + state.licenseKey;
+        activeLicEl.classList.remove('hidden');
+      } else {
+        activeLicEl.textContent = '';
+        activeLicEl.classList.add('hidden');
+      }
+    }
+
     // Lock overlay for gated apps
     const activeMeta = APPS.find((a) => a.id === state.activeApp) || APPS[0];
     const overlay = document.getElementById('tier-lock-overlay');
@@ -283,7 +308,7 @@
             activeMeta.name +
             ' is included in the ' +
             tierName +
-            ' tier. Upgrade your plan or unlock an instant preview to evaluate the complete five-application suite immediately.';
+            ' tier. Subscribe via Stripe Checkout to unlock immediate access, or enter your existing license key.';
         }
       }
     }
@@ -1329,15 +1354,18 @@
     ta.remove();
   }
 
-  // ---------------- Checkout Preview Helper ----------------
+  // ---------------- Stripe Checkout & License Verification ----------------
   function openCheckoutModal(planKey) {
     const isCmd = planKey === 'command';
     const titleEl = document.getElementById('checkout-plan-name');
     const priceEl = document.getElementById('checkout-plan-price');
     const noteEl = document.getElementById('checkout-plan-note');
-    const confirmBtn = document.getElementById('btn-checkout-activate');
+    const stripeLinkBtn = document.getElementById('btn-checkout-stripe');
 
-    const annual = state.billing === 'annual';
+    const cycle = state.billing === 'monthly' ? 'monthly' : 'annual';
+    const annual = cycle === 'annual';
+    const checkoutUrl = STRIPE_PAYMENT_LINKS[isCmd ? 'command' : 'pro'][cycle];
+
     if (titleEl) titleEl.textContent = isCmd ? 'Command Center' : 'Altitude Pro';
     if (priceEl) {
       priceEl.textContent = isCmd ? (annual ? '$159/mo' : '$199/mo') : annual ? '$23/mo' : '$29/mo';
@@ -1345,15 +1373,96 @@
     if (noteEl) {
       noteEl.textContent = isCmd
         ? annual
-          ? 'Annual billing ($1,908/yr) — All 5 apps + up to 15 team seats.'
-          : 'Monthly billing — All 5 apps + up to 15 team seats.'
+          ? 'Annual billing ($1,908/yr + applicable tax) — All 5 apps + up to 15 team seats.'
+          : 'Monthly billing ($199/mo + applicable tax) — All 5 apps + up to 15 team seats.'
         : annual
-        ? 'Annual billing ($276/yr) — All 4 individual applications.'
-        : 'Monthly billing — All 4 individual applications.';
+        ? 'Annual billing ($276/yr + applicable tax) — All 4 individual applications.'
+        : 'Monthly billing ($29/mo + applicable tax) — All 4 individual applications.';
     }
-    if (confirmBtn) confirmBtn.setAttribute('data-activate-tier', isCmd ? 'command' : 'pro');
+    if (stripeLinkBtn) stripeLinkBtn.href = checkoutUrl;
     closeModal('modal-license');
     openModal('modal-checkout');
+  }
+
+  async function validateLicenseKeyRemote(key, silent) {
+    const cleanKey = String(key || '').trim().toUpperCase();
+    if (!cleanKey) {
+      if (!silent) showToast('Please enter a license key.', 'warn');
+      return false;
+    }
+    try {
+      const res = await fetch(LICENSE_API_URL + '/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: cleanKey })
+      });
+      const data = await res.json();
+      if (data && data.valid && (data.tier === 'pro' || data.tier === 'command')) {
+        state.licenseKey = data.licenseKey || cleanKey;
+        setTier(data.tier, silent);
+        return true;
+      }
+      if (silent && state.licenseKey === cleanKey) {
+        state.licenseKey = '';
+        setTier('free', true);
+      } else if (!silent) {
+        showToast(
+          (data && data.error) || 'Invalid or inactive license key. Contact drlagerberg@mentalaltitudeconsulting.com.',
+          'error'
+        );
+      }
+      return false;
+    } catch (err) {
+      if (!silent) {
+        showToast(
+          'License verification service is offline. Contact drlagerberg@mentalaltitudeconsulting.com for assistance.',
+          'warn'
+        );
+      }
+      return false;
+    }
+  }
+
+  async function claimCheckoutSessionIfPresent() {
+    let sessionId = '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      sessionId = (params.get('checkout_session_id') || '').trim();
+    } catch (e) {
+      return;
+    }
+    if (!sessionId || !sessionId.startsWith('cs_')) return;
+
+    showToast('Verifying your Stripe subscription...', 'info');
+    try {
+      const res = await fetch(
+        LICENSE_API_URL + '/claim?session_id=' + encodeURIComponent(sessionId)
+      );
+      const data = await res.json();
+      if (data && data.valid && data.licenseKey) {
+        state.licenseKey = data.licenseKey;
+        setTier(data.tier || 'pro', true);
+        showToast('Subscription active! Your license key: ' + data.licenseKey, 'success');
+        openModal('modal-license');
+        try {
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('checkout_session_id');
+          window.history.replaceState({}, '', cleanUrl.toString());
+        } catch (e) {
+          // Ignore history error
+        }
+      } else {
+        showToast(
+          (data && data.error) || 'Could not confirm checkout session. Email drlagerberg@mentalaltitudeconsulting.com.',
+          'warn'
+        );
+      }
+    } catch (err) {
+      showToast(
+        'Thank you for subscribing! If your key does not unlock automatically, email drlagerberg@mentalaltitudeconsulting.com.',
+        'info'
+      );
+    }
   }
 
   // ---------------- Event Wiring ----------------
@@ -1382,17 +1491,12 @@
 
     // Lock overlay buttons
     const btnLockUpgrade = document.getElementById('btn-lock-upgrade');
-    const btnLockPreview = document.getElementById('btn-lock-preview');
     const btnLockLicense = document.getElementById('btn-lock-license');
     if (btnLockUpgrade) {
       btnLockUpgrade.addEventListener('click', () => {
-        const pricing = document.getElementById('pricing');
-        if (pricing) pricing.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-    if (btnLockPreview) {
-      btnLockPreview.addEventListener('click', () => {
-        setTier('command');
+        const activeMeta = APPS.find((a) => a.id === state.activeApp);
+        const targetPlan = activeMeta && activeMeta.tier === 'command' ? 'command' : 'pro';
+        openCheckoutModal(targetPlan);
       });
     }
     if (btnLockLicense) {
@@ -1574,6 +1678,7 @@
     const btnResetFree = document.getElementById('btn-reset-free');
     if (btnResetFree) {
       btnResetFree.addEventListener('click', () => {
+        state.licenseKey = '';
         setTier('free');
         closeModal('modal-license');
       });
@@ -1581,20 +1686,23 @@
 
     const formLicense = document.getElementById('form-license-key');
     if (formLicense) {
-      formLicense.addEventListener('submit', (e) => {
+      formLicense.addEventListener('submit', async (e) => {
         e.preventDefault();
         const input = document.getElementById('input-license-key');
+        const submitBtn = document.getElementById('btn-activate-license');
         const key = (input ? input.value : '').trim().toUpperCase();
-        if (key === 'ALTITUDE-PRO') {
-          setTier('pro');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Checking...';
+        }
+        const ok = await validateLicenseKeyRemote(key, false);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Activate';
+        }
+        if (ok) {
           if (input) input.value = '';
           closeModal('modal-license');
-        } else if (key === 'ALTITUDE-COMMAND') {
-          setTier('command');
-          if (input) input.value = '';
-          closeModal('modal-license');
-        } else {
-          showToast('Invalid license key. Try ALTITUDE-PRO or ALTITUDE-COMMAND.', 'error');
         }
       });
     }
@@ -1603,18 +1711,6 @@
     const btnLicCmd = document.getElementById('btn-license-to-command');
     if (btnLicPro) btnLicPro.addEventListener('click', () => openCheckoutModal('pro'));
     if (btnLicCmd) btnLicCmd.addEventListener('click', () => openCheckoutModal('command'));
-
-    // Checkout Modal activation
-    const btnCheckoutActivate = document.getElementById('btn-checkout-activate');
-    if (btnCheckoutActivate) {
-      btnCheckoutActivate.addEventListener('click', () => {
-        const targetTier = btnCheckoutActivate.getAttribute('data-activate-tier') || 'pro';
-        setTier(targetTier);
-        closeModal('modal-checkout');
-        const ws = document.getElementById('workspace');
-        if (ws) ws.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
 
     const btnCheckoutConsult = document.getElementById('btn-checkout-consult');
     if (btnCheckoutConsult) {
@@ -1666,6 +1762,11 @@
   }
 
   function init() {
+    // If localStorage had an old unverified demo tier without a real license key, reset to free
+    if (state.tier !== 'free' && !state.licenseKey) {
+      state.tier = 'free';
+      saveState();
+    }
     renderDecisionStructure();
     renderRadarStructure();
     updateDecisionUI();
@@ -1676,6 +1777,10 @@
     updateBillingUI();
     renderTierChrome();
     bindEvents();
+    claimCheckoutSessionIfPresent();
+    if (state.licenseKey && state.tier !== 'free') {
+      validateLicenseKeyRemote(state.licenseKey, true);
+    }
   }
 
   if (document.readyState === 'loading') {

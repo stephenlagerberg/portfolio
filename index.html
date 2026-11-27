@@ -39,7 +39,7 @@
           "image": "https://stephenlagerberg.github.io/portfolio/linkedin-banner.png",
           "description": "Mental Altitude Consulting LLC provides performance psychology, leadership development, resilience, human-factors, and high-pressure decision-making training for aviation, military, public-safety, and corporate organizations.",
           "telephone": "+1-361-343-6278",
-          "email": "stephenlagerberg@gmail.com",
+          "email": "drlagerberg@mentalaltitudeconsulting.com",
           "founder": {
             "@id": "https://stephenlagerberg.github.io/portfolio/#person"
           }
@@ -907,19 +907,19 @@
                                 </span>
                                 <h3 id="lock-app-title" class="text-xl font-extrabold text-white">Unlock Workday Optimizer</h3>
                                 <p id="lock-app-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Upgrade your plan or unlock an instant preview to evaluate the complete five-application suite immediately.
+                                    Subscribe to unlock full access immediately, or activate your existing license key.
                                 </p>
                                 <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
                                     <button id="btn-lock-upgrade" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-all">
-                                        Upgrade Plan
+                                        Subscribe via Stripe
                                     </button>
-                                    <button id="btn-lock-preview" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/50 text-teal-200 font-bold text-xs sm:text-sm transition-all">
-                                        Unlock Instant Preview
+                                    <button id="btn-lock-license" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500/40 text-slate-100 font-semibold text-xs sm:text-sm transition-all">
+                                        Activate License Key
                                     </button>
                                 </div>
                                 <p class="text-[11px] text-slate-400 pt-1">
-                                    Already have a license key? Click
-                                    <button id="btn-lock-license" type="button" class="text-sky-300 hover:underline font-semibold">Activate License Key</button>.
+                                    Questions about team licensing?
+                                    <a href="mailto:drlagerberg@mentalaltitudeconsulting.com" class="text-sky-300 hover:underline font-semibold">drlagerberg@mentalaltitudeconsulting.com</a>
                                 </p>
                             </div>
                         </div>
@@ -1211,7 +1211,7 @@
             <a href="https://calendar.app.google/tTDHYv5ehjpRn6K46" target="_blank" rel="noopener noreferrer" class="cta-btn">Book a Consultation</a>
             
             <p class="secondary-contact">
-                Prefer a direct inquiry? <a href="mailto:stephenlagerberg@gmail.com" class="email-link">Email me</a> or call <strong>(361) 343-6278</strong>.
+                Prefer a direct inquiry? <a href="mailto:drlagerberg@mentalaltitudeconsulting.com" class="email-link">Email me</a> or call <strong>(361) 343-6278</strong>.
             </p>
         </div>
     </section>
@@ -1259,22 +1259,24 @@
                     Have a License Key?
                 </label>
                 <div class="flex gap-2">
-                    <input id="input-license-key" type="text" placeholder="Enter ALTITUDE-PRO or ALTITUDE-COMMAND" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none uppercase">
-                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0">
+                    <input id="input-license-key" type="text" placeholder="Enter MA-PRO-XXXX-XXXX or MA-CMD-XXXX-XXXX" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none uppercase">
+                    <button id="btn-activate-license" type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0">
                         Activate
                     </button>
                 </div>
+                <p id="active-license-display" class="hidden text-[11px] text-emerald-300 font-mono"></p>
                 <p class="text-[11px] text-slate-400">
-                    Demo license keys: <code class="text-sky-300 font-semibold">ALTITUDE-PRO</code> or <code class="text-teal-300 font-semibold">ALTITUDE-COMMAND</code>.
+                    Your license key unlocks automatically after Stripe Checkout. Need support? Email
+                    <a href="mailto:drlagerberg@mentalaltitudeconsulting.com" class="text-sky-300 hover:underline">drlagerberg@mentalaltitudeconsulting.com</a>.
                 </p>
             </form>
 
             <div class="pt-3 border-t border-slate-400/15 flex items-center justify-between gap-2">
                 <button id="btn-license-to-pro" type="button" class="flex-1 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-bold transition-colors">
-                    Checkout Pro
+                    Subscribe Pro
                 </button>
                 <button id="btn-license-to-command" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-300 text-xs font-bold transition-colors">
-                    Checkout Command
+                    Subscribe Command
                 </button>
             </div>
         </div>
@@ -1284,8 +1286,8 @@
         <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-sky-400/35 shadow-2xl space-y-5">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Mental Altitude Licensing</span>
-                    <h3 id="checkout-modal-title" class="text-lg font-extrabold text-white mt-0.5">Activate <span id="checkout-plan-name">Altitude Pro</span></h3>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Secure Stripe Checkout</span>
+                    <h3 id="checkout-modal-title" class="text-lg font-extrabold text-white mt-0.5">Subscribe to <span id="checkout-plan-name">Altitude Pro</span></h3>
                 </div>
                 <button type="button" data-close-modal="modal-checkout" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Close modal">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -1294,15 +1296,15 @@
 
             <div class="glass-subcard rounded-xl p-4 space-y-1">
                 <div class="text-2xl font-extrabold text-white" id="checkout-plan-price">$23/mo</div>
-                <p id="checkout-plan-note" class="text-xs text-slate-300">Annual billing ($276/yr) — All 4 individual applications.</p>
+                <p id="checkout-plan-note" class="text-xs text-slate-300">Annual billing ($276/yr + applicable tax) — All 4 individual applications.</p>
             </div>
 
             <div class="space-y-2.5">
-                <button id="btn-checkout-activate" type="button" data-activate-tier="pro" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
-                    Start Instant Interactive Preview
-                </button>
+                <a id="btn-checkout-stripe" href="https://buy.stripe.com/3cI14pbohgym0IR96Jc7u02" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm text-center transition-all">
+                    Continue to Stripe Checkout
+                </a>
                 <button id="btn-checkout-consult" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-xs transition-all">
-                    Request Team Licensing &amp; Consultation
+                    Request Enterprise Invoice &amp; Consultation
                 </button>
             </div>
         </div>
