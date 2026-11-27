@@ -59,6 +59,20 @@
     }
     </script>
 
+    <!-- Fonts & Suite Styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind = {
+        config: {
+          corePlugins: { preflight: false }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="suite.css">
+
     <style>
         /* --- Color Palette & Variables --- */
         :root {
@@ -75,11 +89,11 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
             color: var(--dark-text);
             background-color: var(--light-bg);
@@ -416,7 +430,7 @@
             background: #061020;
             color: #6a7b92;
             text-align: center;
-            padding: 25px;
+            padding: 25px 25px 75px;
             font-size: 0.95rem;
         }
 
@@ -490,7 +504,8 @@
             </div>
         </div>
         <div class="nav-links">
-            <a href="#projects">Projects</a>
+            <a href="#projects">App Suite</a>
+            <a href="#pricing">Plans</a>
             <a href="#services">Expertise</a>
             <a href="#about">About</a>
             <a href="#credentials">Credentials & AI</a>
@@ -508,23 +523,589 @@
         <a href="https://calendar.app.google/tTDHYv5ehjpRn6K46" target="_blank" rel="noopener noreferrer" class="cta-btn">Schedule a Consultation</a>
     </header>
 
-    <section id="projects" class="projects-section">
-        <h2 class="section-title">Decision Support Suite</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <h3>Cognitive Radar</h3>
-                <p>Clinical-grade burnout tracking and cognitive exhaustion analytics for high-tempo operations.</p>
-                <a href="https://cognitive-radar.vercel.app/" target="_blank" class="cta-btn">Launch Dashboard</a>
+    <section id="projects" class="ma-suite-root antialiased selection:bg-sky-400/30 selection:text-sky-100">
+        <!-- Suite Top Bar -->
+        <div class="border-b border-slate-400/15 bg-[#0B1120]/90 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+                <a href="#projects" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/20 to-teal-400/20 border border-sky-400/40 flex items-center justify-center shadow-lg shadow-sky-950/60 shrink-0 group-hover:border-sky-400/70 transition-colors">
+                        <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3l8 14H4L12 3z"></path>
+                            <path d="M2 19h20" class="text-teal-400" stroke="currentColor"></path>
+                            <path d="M12 9v4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm sm:text-base font-extrabold tracking-wider text-white leading-none">
+                            MENTAL ALTITUDE SUITE
+                        </div>
+                        <div class="text-[11px] text-slate-400 mt-1 tracking-wide">
+                            mentalaltitudeconsulting.com
+                        </div>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2.5">
+                    <button id="btn-plan-badge" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-400/25 bg-slate-800/80 text-slate-200 text-xs font-semibold transition-all shadow-sm hover:brightness-110">
+                        <span id="plan-badge-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Active Plan: <strong id="plan-badge-label">Free</strong></span>
+                        <svg class="w-3.5 h-3.5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <div class="service-card">
-                <h3>Shift & Rest Optimizer</h3>
-                <p>Circadian-aware rostering and cognitive recovery planning tool designed for shift-work environments.</p>
-                <a href="https://shift-work-optimizer.vercel.app/" target="_blank" class="cta-btn">Launch Optimizer</a>
+        </div>
+
+        <!-- Suite Hero Intro -->
+        <div class="relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                        <span>Mental Altitude Consulting LLC Performance Software</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        Five Human Factors Applications.
+                        <span class="block bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent mt-1.5">
+                            One Performance Command Center.
+                        </span>
+                    </h2>
+
+                    <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                        The Mental Altitude Suite translates performance psychology, cognitive load management, and aviation-grade precision into daily software for executives, operators, and high-reliability teams. Eliminate preventable judgment errors, protect cognitive endurance, and standardize high-stakes execution across every shift and quarter.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <a href="#workspace" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/25">
+                            <span>Launch Live Workspace</span>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                        <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-400/20 text-white font-semibold text-sm transition-all">
+                            <span>View Subscription Plans</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-sky-400/15 border border-sky-400/30 text-sky-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-white">5 Integrated Apps</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Unified decision, radar, workday, shift, and team tempo tools.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-teal-400/15 border border-teal-400/30 text-teal-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-white">Built on Performance Psychology</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Grounded in aviation human factors and circadian science.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-white">Instant Executive Exports</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Generate clean operational briefs for leadership alignment.</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="service-card">
-                <h3>Operational Tempo Optimizer</h3>
-                <p>Dynamic watch-bill generation for high-intensity operational environments.</p>
-                <a href="https://stephenlagerberg.github.io/workday-optimizer/" target="_blank" class="cta-btn">Launch Optimizer</a>
+        </div>
+
+        <!-- Unified Performance Workspace -->
+        <div id="workspace" class="py-10 sm:py-14 border-t border-slate-400/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-teal-400">
+                            Interactive Command Portal
+                        </p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Unified Performance Workspace
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Select any application below to run live human-factors diagnostics and operational models.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <button id="btn-export-active" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/20 text-xs font-semibold text-slate-100 whitespace-nowrap transition-all">
+                            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Copy Executive Brief</span>
+                        </button>
+                        <button id="btn-manage-license-inline" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-semibold text-sky-300 whitespace-nowrap transition-all">
+                            <span>License Key / Tier</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- 5-App Sidebar Switcher -->
+                    <aside class="lg:col-span-3 glass-card rounded-2xl p-3 space-y-1.5">
+                        <div id="app-switcher-list" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0"></div>
+                    </aside>
+
+                    <!-- Main Workspace Panel Container -->
+                    <div class="lg:col-span-9 relative glass-card rounded-2xl p-5 sm:p-6 min-h-[540px] overflow-hidden">
+
+                        <!-- Panel 1: Decision Altitude (Free) -->
+                        <div id="panel-decision" class="app-panel space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-400/15">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xl font-bold text-white">Decision Altitude</h3>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Included in Free</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1">Structured weighted decision matrix with cognitive load and reversibility guardrails.</p>
+                                </div>
+                                <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-700 self-start sm:self-center shrink-0">
+                                    <button type="button" id="da-rev-two" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 whitespace-nowrap">Two-Way Door</button>
+                                    <button type="button" id="da-rev-one" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white whitespace-nowrap">One-Way Door</button>
+                                </div>
+                            </div>
+
+                            <div id="da-guardrail" class="hidden"></div>
+
+                            <div class="glass-subcard rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div>
+                                        <label for="da-load" class="text-xs font-bold uppercase tracking-wider text-slate-200">Cognitive Load Level</label>
+                                        <p class="text-[11px] text-slate-400">1 indicates rested executive clarity. 10 indicates severe fatigue or time compression.</p>
+                                    </div>
+                                    <span id="da-load-val" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">4 / 10</span>
+                                </div>
+                                <input id="da-load" type="range" min="1" max="10" value="4" class="w-full slider-amber">
+                            </div>
+
+                            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                                <div class="xl:col-span-5 glass-subcard rounded-xl p-4 space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="text-xs font-bold uppercase tracking-wider text-teal-300">Weighted Criteria (3)</h4>
+                                        <span class="text-[11px] text-slate-400">Auto-normalized to 100%</span>
+                                    </div>
+                                    <div id="da-criteria-container" class="space-y-3.5"></div>
+                                </div>
+
+                                <div class="xl:col-span-7 space-y-4" id="da-options-container"></div>
+                            </div>
+
+                            <div id="da-recommendation" class="rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-500/15 via-slate-900/90 to-slate-900/95 p-5"></div>
+                        </div>
+
+                        <!-- Panel 2: Cognitive Radar (Free) -->
+                        <div id="panel-radar" class="app-panel space-y-6 hidden">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-400/15">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xl font-bold text-white">Cognitive Radar</h3>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Included in Free</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1">Five-axis mental readiness diagnostic with live telemetry and human-factors guidance.</p>
+                                </div>
+                                <div class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-right self-start sm:self-center">
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Mental Altitude Readiness</div>
+                                    <div id="cr-readiness-header" class="text-lg font-extrabold text-emerald-400">76 / 100</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <div class="lg:col-span-6 space-y-3.5" id="cr-sliders-container"></div>
+
+                                <div class="lg:col-span-6 flex flex-col items-center justify-center glass-subcard rounded-2xl p-4">
+                                    <svg id="cr-radar-svg" viewBox="0 0 440 310" class="w-full max-w-[440px] h-auto" role="img" aria-label="Cognitive Radar Five-Axis Chart"></svg>
+                                </div>
+                            </div>
+
+                            <div id="cr-advice-card" class="glass-subcard rounded-xl p-4 border-l-4 border-emerald-400"></div>
+                        </div>
+
+                        <!-- Panel 3: Workday Optimizer (PRO) -->
+                        <div id="panel-workday" class="app-panel space-y-6 hidden">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-400/15">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xl font-bold text-white">Workday Optimizer</h3>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/35">Altitude Pro</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1">Ultradian rhythm and cognitive energy scheduler for executive focus protection.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <label for="wo-peak" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Peak Focus Window</label>
+                                    <select id="wo-peak" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none focus:border-sky-400">
+                                        <option value="7">Early Morning (07:00 Start)</option>
+                                        <option value="8.5" selected>Mid-Morning (08:30 Start)</option>
+                                        <option value="10">Late Morning (10:00 Start)</option>
+                                        <option value="13">Early Afternoon (13:00 Start)</option>
+                                    </select>
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="wo-meetings" class="text-xs font-bold uppercase tracking-wider text-slate-300">Meeting Hours</label>
+                                        <span id="wo-meetings-val" class="text-xs font-bold text-sky-300">2.0 hrs</span>
+                                    </div>
+                                    <input id="wo-meetings" type="range" min="0" max="5" step="0.5" value="2" class="w-full">
+                                    <div class="flex justify-between text-[10px] text-slate-500 mt-1"><span>0 hrs</span><span>2.5 hrs</span><span>5 hrs</span></div>
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <label for="wo-complexity" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Task Complexity</label>
+                                    <select id="wo-complexity" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none focus:border-sky-400">
+                                        <option value="routine">Routine Operational Execution</option>
+                                        <option value="analytical" selected>Analytical Problem Solving</option>
+                                        <option value="strategic">High-Stakes Strategic Architecture</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Optimal Ultradian Workday Timeline</h4>
+                                    <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+                                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Deep Focus</span>
+                                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>Recovery Reset</span>
+                                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Batched Meetings</span>
+                                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>Admin and Closure</span>
+                                    </div>
+                                </div>
+                                <div id="wo-timeline" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 4: Shift & Rest Optimizer (PRO) -->
+                        <div id="panel-shift" class="app-panel space-y-6 hidden">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-400/15">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xl font-bold text-white">Shift and Rest Optimizer</h3>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/35">Altitude Pro</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1">Circadian fatigue risk estimator for rotating schedules, aviation crews, and 24/7 operations.</p>
+                                </div>
+                                <div id="sr-risk-pill" class="px-3.5 py-1.5 rounded-full text-xs font-bold border self-start sm:self-center bg-amber-500/20 text-amber-300 border-amber-400/50">High Fatigue Risk (71/100)</div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="sr-start" class="text-xs font-bold uppercase tracking-wider text-slate-300">Shift Start Hour (24h)</label>
+                                        <span id="sr-start-val" class="text-xs font-bold text-sky-300">22:00</span>
+                                    </div>
+                                    <input id="sr-start" type="range" min="0" max="23" step="1" value="22" class="w-full">
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="sr-duration" class="text-xs font-bold uppercase tracking-wider text-slate-300">Shift Duration</label>
+                                        <span id="sr-duration-val" class="text-xs font-bold text-sky-300">10 hours</span>
+                                    </div>
+                                    <input id="sr-duration" type="range" min="6" max="16" step="1" value="10" class="w-full slider-teal">
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="sr-consecutive" class="text-xs font-bold uppercase tracking-wider text-slate-300">Consecutive Shifts</label>
+                                        <span id="sr-consecutive-val" class="text-xs font-bold text-amber-300">3 shifts</span>
+                                    </div>
+                                    <input id="sr-consecutive" type="range" min="1" max="7" step="1" value="3" class="w-full slider-amber">
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="sr-sleep" class="text-xs font-bold uppercase tracking-wider text-slate-300">Prior 24-Hour Sleep</label>
+                                        <span id="sr-sleep-val" class="text-xs font-bold text-emerald-300">6.0 hours</span>
+                                    </div>
+                                    <input id="sr-sleep" type="range" min="3" max="10" step="0.5" value="6" class="w-full slider-teal">
+                                </div>
+                            </div>
+
+                            <div id="sr-output" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+                        </div>
+
+                        <!-- Panel 5: Operational Tempo Optimizer (CMD) -->
+                        <div id="panel-tempo" class="app-panel space-y-6 hidden">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-400/15">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xl font-bold text-white">Operational Tempo Optimizer</h3>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/35">Command Center</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1">Team workload balance simulator and early detection system for operational drift.</p>
+                                </div>
+                                <div id="ot-drift-pill" class="px-3.5 py-1.5 rounded-full text-xs font-bold border self-start sm:self-center bg-rose-500/20 text-rose-300 border-rose-400/50">Critical Saturation Warning</div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="ot-size" class="text-xs font-bold uppercase tracking-wider text-slate-300">Active Team Size</label>
+                                        <span id="ot-size-val" class="text-xs font-bold text-sky-300">8 operators</span>
+                                    </div>
+                                    <input id="ot-size" type="range" min="2" max="25" step="1" value="8" class="w-full">
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="ot-tasks" class="text-xs font-bold uppercase tracking-wider text-slate-300">Active Critical Tasks</label>
+                                        <span id="ot-tasks-val" class="text-xs font-bold text-amber-300">18 tasks</span>
+                                    </div>
+                                    <input id="ot-tasks" type="range" min="2" max="40" step="1" value="18" class="w-full slider-amber">
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="ot-interruptions" class="text-xs font-bold uppercase tracking-wider text-slate-300">Interruption Frequency</label>
+                                        <span id="ot-interruptions-val" class="text-xs font-bold text-amber-300">6 / 10</span>
+                                    </div>
+                                    <input id="ot-interruptions" type="range" min="1" max="10" step="1" value="6" class="w-full slider-amber">
+                                </div>
+
+                                <div class="glass-subcard rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="ot-buffer" class="text-xs font-bold uppercase tracking-wider text-slate-300">Staffing Resilience Buffer</label>
+                                        <span id="ot-buffer-val" class="text-xs font-bold text-teal-300">10%</span>
+                                    </div>
+                                    <input id="ot-buffer" type="range" min="0" max="35" step="5" value="10" class="w-full slider-teal">
+                                </div>
+                            </div>
+
+                            <div id="ot-output" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Tier Gate Blur Overlay -->
+                        <div id="tier-lock-overlay" class="hidden absolute inset-0 z-20 glass-overlay flex items-center justify-center p-6">
+                            <div class="glass-card rounded-2xl max-w-md w-full p-6 sm:p-7 text-center border border-sky-400/35 shadow-2xl space-y-4">
+                                <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-300 flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                </div>
+                                <span id="lock-tier-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                                    Requires Altitude Pro
+                                </span>
+                                <h3 id="lock-app-title" class="text-xl font-extrabold text-white">Unlock Workday Optimizer</h3>
+                                <p id="lock-app-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Upgrade your plan or unlock an instant preview to evaluate the complete five-application suite immediately.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                                    <button id="btn-lock-upgrade" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-all">
+                                        Upgrade Plan
+                                    </button>
+                                    <button id="btn-lock-preview" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/50 text-teal-200 font-bold text-xs sm:text-sm transition-all">
+                                        Unlock Instant Preview
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-400 pt-1">
+                                    Already have a license key? Click
+                                    <button id="btn-lock-license" type="button" class="text-sky-300 hover:underline font-semibold">Activate License Key</button>.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Plans -->
+        <div id="pricing" class="py-14 sm:py-20 border-t border-slate-400/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sky-400">
+                        Transparent SaaS Licensing
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                        Subscription Plans Built for Performance
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-400 mt-3">
+                        Start with our free individual tools or deploy the complete five-application command suite across your leadership team.
+                    </p>
+
+                    <div class="mt-7 inline-flex items-center gap-3 p-1.5 rounded-2xl bg-slate-900 border border-slate-400/15">
+                        <button id="billing-monthly" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                            Monthly Billing
+                        </button>
+                        <button id="billing-annual" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 flex items-center gap-2 transition-all">
+                            <span>Annual Billing</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
+                                Save 20%
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    <!-- Flight Plan -->
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-white">Flight Plan</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Free Forever</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Essential cognitive readiness and structured decision clarity for individual professionals.</p>
+                            <div class="mt-6 flex items-baseline gap-1">
+                                <span class="text-4xl font-extrabold text-white">$0</span>
+                                <span class="text-sm text-slate-400">/month</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">No credit card required.</p>
+
+                            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Full access to Decision Altitude</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Full access to Cognitive Radar</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Local browser saves and persistence</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Standard human-factors recommendations</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-select-plan="free" class="mt-8 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-400/20 text-white font-semibold text-sm transition-all">
+                            Select Flight Plan
+                        </button>
+                    </div>
+
+                    <!-- Altitude Pro -->
+                    <div class="relative glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border-sky-400/50 shadow-xl shadow-sky-950/50">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider shadow-md">
+                            Most Popular
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mt-1">
+                                <h3 class="text-lg font-bold text-white">Altitude Pro</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/35">Individual Suite</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-2">Complete personal performance operating system for executives, clinicians, and pilots.</p>
+                            <div class="mt-6 flex items-baseline gap-1">
+                                <span id="price-pro" class="text-4xl font-extrabold text-white">$23</span>
+                                <span class="text-sm text-slate-400">/month</span>
+                            </div>
+                            <p id="billing-note-pro" class="text-[11px] text-teal-300 mt-1">Billed annually at $276 per year (20% savings).</p>
+
+                            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Full access to all 4 individual apps: Decision Altitude, Cognitive Radar, Workday Optimizer, and Shift and Rest Optimizer</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Instant executive brief exports</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Unlimited saved operational templates</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Circadian recovery and ultradian focus models</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-select-plan="pro" class="mt-8 w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/20">
+                            Subscribe to Altitude Pro
+                        </button>
+                    </div>
+
+                    <!-- Command Center -->
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border-teal-400/30">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-white">Command Center</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/35">Team &amp; Enterprise</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Enterprise operational tempo monitoring and team resilience intelligence for high-reliability organizations.</p>
+                            <div class="mt-6 flex items-baseline gap-1">
+                                <span id="price-command" class="text-4xl font-extrabold text-white">$159</span>
+                                <span class="text-sm text-slate-400">/month</span>
+                            </div>
+                            <p id="billing-note-command" class="text-[11px] text-teal-300 mt-1">Billed annually at $1,908 per year (20% savings).</p>
+
+                            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Everything in Altitude Pro plus Operational Tempo Optimizer</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Up to 15 team seats included</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Organizational resilience benchmarks</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Priority 15-minute strategy consultation with Dr. Stephen E. Lagerberg</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-select-plan="command" class="mt-8 w-full py-3 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/50 text-teal-200 font-bold text-sm transition-all">
+                            Subscribe to Command Center
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enterprise Advisory Banner -->
+        <div id="enterprise" class="py-12 sm:py-16 border-t border-slate-400/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-3xl p-7 sm:p-10 border border-sky-400/25 bg-gradient-to-br from-slate-900/95 via-[#0F172A] to-sky-950/40">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="max-w-2xl">
+                            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-500/15 text-teal-300 border border-teal-400/30 mb-3">
+                                Enterprise Advisory and Integration
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                                Deploy Custom Human Factors and AI Systems Across Your Organization
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+                                Schedule a 15-minute executive strategy consultation with Dr. Stephen E. Lagerberg, Principal Consultant at Mental Altitude Consulting LLC, to discuss enterprise seat licensing, aviation and healthcare human-factors deployment, or custom AI workflow integration.
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                            <button id="btn-open-consult" type="button" class="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/20 text-center">
+                                Schedule 15-Minute Consultation
+                            </button>
+                            <a href="#contact" class="px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-400/20 text-slate-200 font-semibold text-sm transition-all text-center">
+                                Direct Contact &amp; Inquiries
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -649,6 +1230,125 @@
         </svg>
         Book a Consult
     </a>
+
+    <!-- Mental Altitude Suite Modals & Toast Container -->
+    <div id="modal-license" class="ma-suite-modal hidden" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slate-400/25 shadow-2xl space-y-5">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 id="license-modal-title" class="text-lg font-bold text-white">Active Plan and License Key</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Manage your Mental Altitude Suite subscription tier.</p>
+                </div>
+                <button type="button" data-close-modal="modal-license" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="glass-subcard rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Current Subscription</div>
+                    <div id="modal-current-tier" class="text-base font-extrabold text-white mt-0.5">Flight Plan (2 Free Apps)</div>
+                </div>
+                <button id="btn-reset-free" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-300 transition-colors shrink-0">
+                    Switch to Free
+                </button>
+            </div>
+
+            <form id="form-license-key" class="space-y-3">
+                <label for="input-license-key" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Have a License Key?
+                </label>
+                <div class="flex gap-2">
+                    <input id="input-license-key" type="text" placeholder="Enter ALTITUDE-PRO or ALTITUDE-COMMAND" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none uppercase">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0">
+                        Activate
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400">
+                    Demo license keys: <code class="text-sky-300 font-semibold">ALTITUDE-PRO</code> or <code class="text-teal-300 font-semibold">ALTITUDE-COMMAND</code>.
+                </p>
+            </form>
+
+            <div class="pt-3 border-t border-slate-400/15 flex items-center justify-between gap-2">
+                <button id="btn-license-to-pro" type="button" class="flex-1 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-bold transition-colors">
+                    Checkout Pro
+                </button>
+                <button id="btn-license-to-command" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-300 text-xs font-bold transition-colors">
+                    Checkout Command
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-checkout" class="ma-suite-modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-sky-400/35 shadow-2xl space-y-5">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Mental Altitude Licensing</span>
+                    <h3 id="checkout-modal-title" class="text-lg font-extrabold text-white mt-0.5">Activate <span id="checkout-plan-name">Altitude Pro</span></h3>
+                </div>
+                <button type="button" data-close-modal="modal-checkout" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="glass-subcard rounded-xl p-4 space-y-1">
+                <div class="text-2xl font-extrabold text-white" id="checkout-plan-price">$23/mo</div>
+                <p id="checkout-plan-note" class="text-xs text-slate-300">Annual billing ($276/yr) — All 4 individual applications.</p>
+            </div>
+
+            <div class="space-y-2.5">
+                <button id="btn-checkout-activate" type="button" data-activate-tier="pro" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
+                    Start Instant Interactive Preview
+                </button>
+                <button id="btn-checkout-consult" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-xs transition-all">
+                    Request Team Licensing &amp; Consultation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-consult" class="ma-suite-modal hidden" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-teal-400/35 shadow-2xl space-y-5">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-teal-400">Mental Altitude Consulting LLC</span>
+                    <h3 id="consult-modal-title" class="text-lg font-extrabold text-white mt-0.5">15-Minute Strategy Consultation</h3>
+                    <p class="text-xs text-slate-400 mt-1">With Dr. Stephen E. Lagerberg, Principal Consultant</p>
+                </div>
+                <button type="button" data-close-modal="modal-consult" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="form-consult" class="space-y-3.5">
+                <div>
+                    <label for="consult-name" class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+                    <input id="consult-name" type="text" required placeholder="Alex Morgan" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label for="consult-org" class="block text-xs font-semibold text-slate-300 mb-1">Organization</label>
+                    <input id="consult-org" type="text" required placeholder="Apex Aviation Group" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label for="consult-focus" class="block text-xs font-semibold text-slate-300 mb-1">Primary Focus Area</label>
+                    <select id="consult-focus" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                        <option>Enterprise Command Center Licensing (15+ Seats)</option>
+                        <option>Custom AI and Human Factors Workflow Integration</option>
+                        <option>Executive Performance and High-Reliability Team Coaching</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
+                    Request 15-Minute Consultation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Mental Altitude Suite Logic -->
+    <script src="suite.js" defer></script>
 
     <!-- Invisible Visitor Counter Script -->
     <script>
